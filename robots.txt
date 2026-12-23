@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://artwisdom.github.io/kitchenledger-web/sitemap.xml

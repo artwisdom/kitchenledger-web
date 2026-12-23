@@ -3,19 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KitchenLedger — Cottage Food Compliance & Cap Tracker</title>
-<meta name="description" content="The financial command center for cottage food operators. Track sales against your state's revenue cap, generate compliant labels, export Schedule C — all on iOS.">
+<title>Kitchen Ledger: Cottage Baker – app for cottage food bakers</title>
+<meta name="description" content="Free on iPhone and iPad. Track sales against your state's cottage food limit, read the rules for all 50 states and DC, cost recipes and print labels.">
+<link rel="canonical" href="https://artwisdom.github.io/kitchenledger-web/">
+<meta name="apple-itunes-app" content="app-id=6769228345, affiliate-data=pt=128295161&amp;ct=web_banner&amp;mt=8">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FAF6EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kitchen Ledger">
+<meta property="og:title" content="Kitchen Ledger: Cottage Baker – app for cottage food bakers">
+<meta property="og:description" content="Free on iPhone and iPad. Track your sales against your state's cottage food limit, read the rules for all 50 states and DC, cost your recipes and print labels.">
+<meta property="og:url" content="https://artwisdom.github.io/kitchenledger-web/">
+<meta property="og:image" content="https://artwisdom.github.io/kitchenledger-web/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitchen Ledger on iPhone, showing a sample recipe's cost per cookie with the baker's time included.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://artwisdom.github.io/kitchenledger-web/#publisher",
+      "name": "Andromeda Kinship",
+      "url": "https://andromedakinship.com/",
+      "email": "support@andromedakinship.com",
+      "logo": "https://artwisdom.github.io/kitchenledger-web/icon-192.png"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://artwisdom.github.io/kitchenledger-web/#app",
+      "name": "Kitchen Ledger: Cottage Baker",
+      "alternateName": "Kitchen Ledger",
+      "description": "An app for cottage food bakers: track sales against your state's cottage food limit, read the rules for all 50 states and DC, keep orders, recipes, labels and expenses. No account.",
+      "url": "https://artwisdom.github.io/kitchenledger-web/",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "BusinessApplication",
+      "image": "https://artwisdom.github.io/kitchenledger-web/icon-192.png",
+      "screenshot": "https://artwisdom.github.io/kitchenledger-web/img/sample-recipe-cost.jpg",
+      "installUrl": "https://apps.apple.com/us/app/kitchen-ledger-cottage-baker/id6769228345",
+      "sameAs": "https://apps.apple.com/us/app/kitchen-ledger-cottage-baker/id6769228345",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": { "@id": "https://artwisdom.github.io/kitchenledger-web/#publisher" }
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --bg: #FAF6EE;
     --surface: #FFFFFF;
     --text: #1A1612;
-    --muted: #7A6B58;
-    --accent: #9B6B3F;
-    --accent-soft: #E8D5BD;
+    --muted: #5E5141;
+    --accent: #7A4E26;
+    --accent-strong: #9B6B3F;
+    --accent-soft: #F0E3D1;
     --border: #E8DFCB;
+    --note: #FFF8EA;
   }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
@@ -23,99 +77,221 @@
     margin: 0;
     line-height: 1.55;
   }
-  .container { max-width: 720px; margin: 0 auto; padding: 56px 24px; }
+  a { color: var(--accent); }
+  a:focus-visible, .cta:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; top: 0; }
+  .skip:focus { left: 12px; top: 12px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  header.site { padding: 20px 0 0; }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); }
+  nav.top { display: flex; gap: 18px; font-size: 15px; }
+  nav.top a { text-decoration: none; font-weight: 600; }
+  main { padding: 40px 0 24px; }
   h1 {
     font-family: Georgia, "New York", serif;
-    font-size: 48px;
-    line-height: 1.05;
-    margin: 0 0 8px;
-    letter-spacing: -0.5px;
+    font-size: 40px;
+    line-height: 1.1;
+    margin: 0 0 14px;
+    letter-spacing: -0.4px;
   }
-  .tagline {
-    color: var(--muted);
-    font-size: 20px;
-    margin: 0 0 40px;
-  }
-  .features {
-    display: grid;
-    gap: 16px;
-    margin: 40px 0;
-  }
-  .feature {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 22px;
-  }
-  .feature h3 { margin: 0 0 6px; font-size: 17px; }
-  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
-  .links {
-    display: flex; gap: 16px; flex-wrap: wrap;
-    margin-top: 40px;
-  }
-  .links a {
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 600;
-    border-bottom: 1px solid var(--accent-soft);
-    padding-bottom: 2px;
-  }
-  .footer {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 64px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-  }
-  .badge {
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+  .cta {
     display: inline-block;
-    background: var(--accent-soft);
-    color: var(--accent);
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 12px;
+    background: var(--accent);
+    color: #FFFFFF;
+    text-decoration: none;
     font-weight: 700;
-    letter-spacing: 0.5px;
-    margin-bottom: 24px;
-    text-transform: uppercase;
+    font-size: 17px;
+    padding: 14px 22px;
+    border-radius: 12px;
+  }
+  .cta-note { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+  figure.shot { margin: 36px 0 8px; }
+  figure.shot img {
+    display: block; width: 100%; max-width: 360px; height: auto;
+    border: 1px solid var(--border); border-radius: 18px; background: var(--surface);
+  }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 360px; }
+  h2 { font-family: Georgia, "New York", serif; font-size: 28px; line-height: 1.2; margin: 52px 0 16px; letter-spacing: -0.2px; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  .cards { display: grid; gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .card p, .card ul { margin: 0; color: var(--muted); font-size: 15px; }
+  .card ul { padding-left: 20px; }
+  .card p + p, .card p + ul, .card ul + p { margin-top: 8px; }
+  .note { background: var(--note); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .note .dated { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .note h3 { margin-top: 18px; }
+  .note h3:first-of-type { margin-top: 0; }
+  .note p { margin: 0; font-size: 15px; }
+  .note p + p { margin-top: 8px; }
+  .faq h3 { margin-top: 24px; }
+  .faq p, .faq ol { margin: 0; font-size: 16px; }
+  .faq p + p, .faq ol + p, .faq p + ol { margin-top: 8px; }
+  .faq ol { padding-left: 22px; }
+  footer.site { border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
+  footer.site p { margin: 0 0 8px; }
+  footer.site nav { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; font-size: 15px; }
+  footer.site nav a { font-weight: 600; }
+  @media (max-width: 480px) {
+    h1 { font-size: 32px; }
+    .lede { font-size: 17px; }
+    h2 { font-size: 24px; }
   }
 </style>
 </head>
 <body>
-<div class="container">
-  <span class="badge">Coming soon to iOS</span>
-  <h1>KitchenLedger</h1>
-  <p class="tagline">Stay in business. The financial command center for cottage food operators.</p>
+<a class="skip" href="#content">Skip to content</a>
 
-  <div class="features">
-    <div class="feature">
-      <h3>Real-time cap tracker</h3>
-      <p>Watch your year-to-date sales fill an animated gauge against your state's revenue cap. Get a date-projection — "you'll hit your cap on Sept&nbsp;14."</p>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="apple-touch-icon.png" width="36" height="36" alt="">
+      <span>Kitchen Ledger</span>
+    </a>
+    <nav class="top" aria-label="Site">
+      <a href="#support">Support</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap">
+    <h1>Cottage food sales tracker and state rules for home bakers</h1>
+    <p class="lede">Kitchen Ledger: Cottage Baker is free on iPhone and iPad. Keep your orders, recipes, labels and expenses in one place, and see where your sales stand against your state's cottage food limit. All 50 states and DC. No account: your records stay on your device.</p>
+
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id6769228345?pt=128295161&amp;ct=web_home&amp;mt=8">Download free on the App Store</a>
+    <p class="cta-note">Free to use, with an optional Pro upgrade. Prices and any free trial are shown in the App Store before you confirm.</p>
+
+    <figure class="shot">
+      <picture>
+        <source srcset="img/sample-recipe-cost.webp" type="image/webp">
+        <img src="img/sample-recipe-cost.jpg" width="640" height="707" alt="Kitchen Ledger's recipe screen for a sample cookie recipe: ingredients $12.69, time at $25 an hour for 60 minutes $25.00, total cost $37.69, $1.57 per cookie.">
+      </picture>
+      <figcaption>Sample bakery in Kitchen Ledger 2.1.1: what each cookie costs, your time included.</figcaption>
+    </figure>
+
+    <h2>What it does</h2>
+    <div class="cards">
+      <section class="card">
+        <h3>Your sales against your state's limit</h3>
+        <p>Log your sales and the gauge on Home fills in against your state's cottage food sales cap, if your state has one. If your pace would reach the cap this year, it shows the date.</p>
+      </section>
+      <section class="card">
+        <h3>All 50 states and DC</h3>
+        <p>For your state: the sales cap or that there isn't one, what you can and can't sell, where you can sell, whether you need a permit, and the label statement it asks for. Each entry shows when we last checked it and links to the state agency, so you can confirm it there.</p>
+      </section>
+      <section class="card">
+        <h3>Orders, deposits and who still owes you</h3>
+        <p>Log orders with a pickup date, take a deposit, track the balance, and share an invoice or receipt as a PDF. Turn on notifications and you get a reminder the evening before and the morning of each pickup. Kitchen Ledger doesn't take payments or a cut: you get paid however you already do.</p>
+        <p>Paste a customer's message and Kitchen Ledger drafts the order on your phone: customer, items, quantities and date. Check what it read, then save.</p>
+      </section>
+      <section class="card">
+        <h3>What each recipe costs</h3>
+        <p>Add your ingredients with their cost, and Kitchen Ledger works out the cost per item, with your time included at the hourly rate you set.</p>
+      </section>
+      <section class="card">
+        <h3>Labels</h3>
+        <p>Make label sheets for Avery 5163 stickers with your ingredients, the allergens you mark in the recipe, and your state's label statement. Read every label against your state's rules before you use it.</p>
+      </section>
+      <section class="card">
+        <h3>Expenses and mileage, all year</h3>
+        <p>Log expenses by category and the miles you drive for the business. With Pro, export the year as a CSV file for your tax preparer.</p>
+      </section>
+      <section class="card">
+        <h3>Backups, free</h3>
+        <p>Save one backup file of your orders, recipes, expenses and markets, and restore it on a new phone. Photos aren't in the backup file.</p>
+      </section>
     </div>
-    <div class="feature">
-      <h3>State compliance built in</h3>
-      <p>20 states at launch. Allowed foods, prohibited foods, channels, permit info, and the exact label disclaimer your state requires — copy/paste ready.</p>
+
+    <h2>Free and Pro</h2>
+    <div class="cards">
+      <section class="card">
+        <h3>Free, with no lock-out</h3>
+        <ul>
+          <li>5 orders a month and 3 recipes</li>
+          <li>5 labels and 3 invoices a month, with a small watermark</li>
+          <li>Your state's rules and the sales gauge</li>
+          <li>Backup and restore</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h3>Pro</h3>
+        <ul>
+          <li>Unlimited orders, recipes, labels and invoices, with no watermark</li>
+          <li>Follow more than one state</li>
+          <li>Margin and a suggested price on each recipe</li>
+          <li>Alerts as your sales near your state's cap</li>
+          <li>The tax CSV, the weekly digest and estimated-tax reminders</li>
+        </ul>
+        <p>Pro is a monthly or yearly subscription, or a one-time Founding Member purchase. Prices and any free trial are shown in the App Store before you confirm.</p>
+      </section>
+      <section class="card">
+        <h3>Private by design</h3>
+        <p>No account and no sign-up. Your orders, customers and sales stay on your device, and we never see them. No ads and no tracking. Apple handles payment, and RevenueCat confirms Pro with an anonymous ID, so we see purchases, never your records. <a href="./privacy.html">Read the privacy policy</a>.</p>
+      </section>
     </div>
-    <div class="feature">
-      <h3>Smart label generator</h3>
-      <p>Allergens auto-pulled from your recipe ingredients. Avery 5163 sticker template export. Print compliant labels in 30 seconds.</p>
+
+    <h2 id="january-2027">January 2027: three dates for home bakers</h2>
+    <div class="note">
+      <p class="dated">Written December 2026. General information, not tax or legal advice. Check each source before you act.</p>
+
+      <h3>Federal estimated tax: Friday, January 15, 2027</h3>
+      <p>The fourth estimated tax payment for 2026 is due Friday, January 15, 2027. You don't have to make it if you file your 2026 return by Monday, February 1, 2027 and pay the whole balance with it. Source: the IRS's <a href="https://www.irs.gov/forms-pubs/about-form-1040-es">2026 Form 1040-ES</a> and its <a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">estimated taxes page</a>.</p>
+      <p>In Kitchen Ledger 2.1.1, from January 1 the next deadline shows as April 15 and the January 15 payment isn't listed. The January payment is still due.</p>
+
+      <h3>Colorado: new rules from January 1, 2027</h3>
+      <p>Colorado cottage food producers must register with CDPHE and renew every year, with a CSU cottage food training certificate or an equivalent. Labels must add the registration number, the county where the food was made, a phone number or email, the date it was made, CDPHE's web address, and the longer label statement on CDPHE's labeling page. The sales limit becomes $150,000 a year in total. Source: <a href="https://cdphe.colorado.gov/dehs/cf/2027-tamale-act/colorado-cottage-food-act-updates">CDPHE's Colorado Cottage Food Act updates</a> and its <a href="https://cdphe.colorado.gov/dehs/cf/2027-tamale-act/labeling">labeling page</a>.</p>
+      <p>Kitchen Ledger 2.1.1's Colorado entry predates this law, so go by CDPHE.</p>
+
+      <h3>Vermont: file your exemption before January 15</h3>
+      <p>Cottage food operators who use Vermont's license exemption file it with the Vermont Department of Health each year before January 15. There's no fee. The label statement is "Made in a home kitchen not inspected by the Vermont Department of Health", in at least 10-point type. Source: the <a href="https://www.healthvermont.gov/environment/food-lodging-program/home-based-food-licenses-and-exemptions">Department of Health's home-based food page</a>.</p>
+      <p>Kitchen Ledger 2.1.1 names a different agency and statement for Vermont, so go by the Department.</p>
     </div>
-    <div class="feature">
-      <h3>Schedule C ready</h3>
-      <p>Tax season made painless. Mileage tracker, expense categorization, and a one-tap CSV export your tax preparer will love.</p>
+
+    <h2 id="support">Support</h2>
+    <div class="faq">
+      <h3>Restore a purchase</h3>
+      <p>Sign in to the App Store with the same Apple Account you bought with. In Kitchen Ledger, go to More, then Settings, and tap the first row under Subscription. On the Pro screen, tap Restore Purchases at the bottom.</p>
+
+      <h3>Back up, or move to a new phone</h3>
+      <ol>
+        <li>Go to More, then Settings, then Backup, and tap Export all data.</li>
+        <li>Save the file somewhere off the phone: Files, iCloud Drive, AirDrop or email.</li>
+        <li>On the new phone, install Kitchen Ledger, go to the same Backup section, and tap Restore from backup.</li>
+      </ol>
+      <p>The backup file doesn't include recipe photos.</p>
+
+      <h3>Where your records live</h3>
+      <p>Only on your iPhone or iPad, inside Kitchen Ledger. There's no account and no copy on our servers. Deleting the app, or Reset all data in Settings, deletes your records, so save a backup first.</p>
+
+      <h3>Cancel a subscription</h3>
+      <p>Deleting the app doesn't cancel. On your iPhone or iPad, open Settings, tap your name, then Subscriptions, then Kitchen Ledger, and tap Cancel Subscription (<a href="https://support.apple.com/en-us/118428">Apple's steps</a>). While Pro is active, Kitchen Ledger's More, then Settings, then Manage in App Store opens your subscriptions in the App Store. Cancel at least 24 hours before the renewal date to avoid the next charge. Founding Member is a one-time purchase, with nothing to cancel.</p>
+
+      <h3>Can't update past iOS 16?</h3>
+      <p>Your app still works, but from January 1 its tax deadline list is out of date: the Q4 payment is due Fri Jan 15, 2027.</p>
+
+      <h3>Contact us</h3>
+      <p>Email <a href="mailto:support@andromedakinship.com">support@andromedakinship.com</a>. In the app, More, then Settings, then Contact support starts the email for you, with your app and iOS version filled in.</p>
     </div>
   </div>
+</main>
 
-  <div class="links">
-    <a href="./privacy.html">Privacy Policy</a>
-    <a href="./terms.html">Terms of Use</a>
-    <a href="mailto:support@andromedakinship.com">Support</a>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Use</a>
+      <a href="mailto:support@andromedakinship.com">Contact</a>
+    </nav>
+    <p>Kitchen Ledger is built by Andromeda Kinship. © 2026.</p>
+    <p>State rules in the app and on this page are general information, not legal or tax advice. Check with your state's agency before you rely on them.</p>
+    <p>App Store is a trademark of Apple Inc., registered in the U.S. and other countries.</p>
   </div>
-
-  <div class="footer">
-    KitchenLedger is built by Andromeda Kinship · © 2026<br>
-    Information shown in the app is general guidance — verify cottage food laws with your state's Department of Agriculture before relying on it.
-  </div>
-</div>
+</footer>
 </body>
 </html>
